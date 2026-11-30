@@ -1,0 +1,92 @@
+{
+  "name": "opencode-plugin-pack",
+  "created": "2026-11-30",
+  "target": "OpenCode 2.x on Windows, user-folder install, no admin",
+  "config": {
+    "dir": "%USERPROFILE%\\.config\\opencode (or %XDG_CONFIG_HOME%\\opencode)",
+    "merges": "opencode.json or opencode.jsonc",
+    "never_writes": "cli.json"
+  },
+  "default_plugins": [
+    {
+      "category": "memory",
+      "package": "@aerovato/operator-opencode-v2",
+      "version": "2.5.0",
+      "npm": "https://www.npmjs.com/package/@aerovato/operator-opencode-v2",
+      "repo": "https://github.com/aerovato/operator-memory",
+      "license": "BSD-3-Clause",
+      "updated": "2026-11-25",
+      "install": "opencode.json plugins entry (server + TUI)",
+      "reason": "Local Markdown memory, no cloud, no embeddings, official OpenCode V2 adapter; already proven on another machine in this setup.",
+      "tarball": "vendor/aerovato-operator-opencode-v2-2.5.0.tgz",
+      "sha256": "267bb5fd24910df018bb3717bf0fbf7d10aa50954be162aa3135ba5a46c7ab5d"
+    },
+    {
+      "category": "git",
+      "package": "opencode-git-plugin",
+      "version": "0.3.0",
+      "npm": "https://www.npmjs.com/package/opencode-git-plugin",
+      "repo": "https://github.com/aktug/opencode-git-plugin",
+      "license": "MIT",
+      "updated": "2026-10-09",
+      "engines": "OpenCode >=2.0.0 <3",
+      "install": "copied into ~/.config/opencode/plugins/opencode-git-plugin (auto-discover). Not added to opencode.json or cli.json.",
+      "reason": "The only current OpenCode 2.x TUI git sidebar with stage, diff, and commit, MIT licensed, no network calls.",
+      "tarball": "vendor/opencode-git-plugin-0.3.0.tgz",
+      "sha256": "a3cbc186f882e738a78e604f84bd4f68ecd2b12ef75c6a89cb82b91c7e2edb72",
+      "note": "The upstream README tells users to run opencode plugin add, which writes cli.json. This pack does not do that."
+    },
+    {
+      "category": "token-usage",
+      "package": "@lidtop/opencode-cost",
+      "version": "0.5.0",
+      "npm": "https://www.npmjs.com/package/@lidtop/opencode-cost",
+      "repo": "https://github.com/ZackarySantana/opcode",
+      "license": "MIT",
+      "updated": "2026-11-14",
+      "engines": "OpenCode ^2.2.0",
+      "install": "opencode.json plugins entry (server + TUI + desktop). Command: /cost",
+      "reason": "Current cost/token dashboard from the Opcode monorepo (replaces archived opencode-cost). Local SQLite, provider-reported costs, no extra pricing table.",
+      "tarball": "vendor/lidtop-opencode-cost-0.5.0.tgz",
+      "sha256": "b5753789318b3e11a37551174a620fc50717795aac85a5010601f30342ee218f"
+    }
+  ],
+  "fallback_plugins": [
+    {
+      "category": "token-usage",
+      "package": "@nandoblanco/opencode-local-tokens",
+      "version": "0.1.3",
+      "npm": "https://www.npmjs.com/package/@nandoblanco/opencode-local-tokens",
+      "repo": "https://github.com/nandoblanco/opencode-local-tokens",
+      "license": "MIT",
+      "updated": "2026-11-27",
+      "install": "Used automatically if OpenCode is older than 2.2.0, or with -IncludeLocalTokens. Commands: /tokens and /handoff. Writes only opencode.json.",
+      "reason": "OpenCode 2.x local token audit that does not require 2.2.0. Younger package (0.1.3).",
+      "tarball": "vendor/nandoblanco-opencode-local-tokens-0.1.3.tgz",
+      "sha256": "680277289fe9b43a4ff37fb7073f9ddfff36d6bb1614eca8a718b8ad5b6e6003"
+    }
+  ],
+  "thinking_toggle": {
+    "plugin": null,
+    "built_in": "OpenCode 2.x already cycles model reasoning variants with Ctrl+T (keybind variant_cycle). Pick a variant in /models as provider/model#low, #medium, or #high.",
+    "optional_plugins_not_installed": [
+      {
+        "package": "opencode-adaptive-thinking",
+        "version": "0.1.6",
+        "repo": "https://github.com/ian-pascoe/opencode-adaptive-thinking",
+        "why_skipped": "npm package last published 2026-08-02 still depends on the OpenCode 1.x @opencode-ai/plugin peer. Repo is more recent, but the published package is a compatibility risk."
+      },
+      {
+        "package": "opencode-gearbox",
+        "version": "0.4.2",
+        "repo": "https://github.com/miguelmartens/opencode-gearbox",
+        "why_skipped": "Automatic judge that can change both reasoning effort and the model, including cheaper subagent models. Requires OpenCode 2.2.6+. Useful later, too aggressive as a default."
+      },
+      {
+        "package": "opencode-model-params",
+        "repo": "https://github.com/FarelRA/model-params",
+        "why_skipped": "Has a /thinking-level command, but it is not published on npm and the repo has no license file."
+      }
+    ]
+  }
+}

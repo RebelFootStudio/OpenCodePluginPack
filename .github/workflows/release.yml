@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag (for example v1.0.0)
+        required: true
+        default: v1.0.0
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack zip
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME}"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          zip -r OpenCodePluginPack.zip \
+            install.ps1 README.md manifest.json NOTICE.md \
+            docs snippets vendor \
+            -x "*.git*"
+          sha256sum OpenCodePluginPack.zip | tee OpenCodePluginPack.zip.sha256
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f "release-notes/${VERSION}.md" ]; then
+            NOTES=$(cat "release-notes/${VERSION}.md")
+          else
+            NOTES="OpenCode plugin pack ${VERSION}. Unzip and run install.ps1. User-folder only, no admin."
+          fi
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" OpenCodePluginPack.zip OpenCodePluginPack.zip.sha256 --clobber
+          else
+            gh release create "$VERSION" OpenCodePluginPack.zip OpenCodePluginPack.zip.sha256 \
+              --title "OpenCode plugin pack $VERSION" \
+              --notes "$NOTES"
+          fi

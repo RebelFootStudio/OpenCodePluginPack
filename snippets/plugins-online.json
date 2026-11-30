@@ -1,0 +1,6 @@
+{
+  "plugins": [
+    "@aerovato/operator-opencode-v2@2.5.0",
+    "@lidtop/opencode-cost@0.5.0"
+  ]
+}

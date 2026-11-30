@@ -1,0 +1,6 @@
+{
+  "plugins": [
+    "./plugin-pack/vendor/operator-opencode-v2",
+    "./plugin-pack/vendor/opencode-cost"
+  ]
+}
