@@ -8,7 +8,7 @@ The direct asset for v1.0.0 is:
 
 https://github.com/RebelFootStudio/OpenCodePluginPack/releases/download/v1.0.0/OpenCodePluginPack.zip
 
-You can also use Code > Download ZIP on the repository. That archive has `install.ps1` at the root, the same as the release zip (plus workflow files you can ignore).
+You can also use Code > Download ZIP on the repository. That archive has `install.ps1` at the root (plus workflow files you can ignore). Vendor plugin archives are stored in the repository as `.tgz.b64` files; `install.ps1` decodes them automatically. The release zip already contains the decoded `.tgz` files.
 
 A local install pack for OpenCode 2.x on Windows 11. It installs into your user folder only. It does not need admin rights. It never creates or writes `cli.json`.
 

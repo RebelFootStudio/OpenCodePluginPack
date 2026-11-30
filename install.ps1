@@ -23,6 +23,31 @@ if (-not $PackRoot) {
 }
 $VendorDir = Join-Path $PackRoot "vendor"
 
+function ConvertFrom-VendorBase64 {
+    param([string] $SourceDir)
+    if (-not (Test-Path -LiteralPath $SourceDir)) { return }
+    $files = @(Get-ChildItem -LiteralPath $SourceDir -Filter "*.tgz.b64" -ErrorAction SilentlyContinue)
+    foreach ($f in $files) {
+        $destName = $f.Name
+        if ($destName.EndsWith(".b64")) {
+            $destName = $destName.Substring(0, $destName.Length - 4)
+        }
+        $dest = Join-Path $f.DirectoryName $destName
+        if (Test-Path -LiteralPath $dest) { continue }
+        if ($DryRun) {
+            Write-Info ("DRYRUN: would decode " + $f.Name)
+            continue
+        }
+        $raw = [System.IO.File]::ReadAllText($f.FullName)
+        $raw = [regex]::Replace($raw, "\s+", "")
+        $bytes = [System.Convert]::FromBase64String($raw)
+        [System.IO.File]::WriteAllBytes($dest, $bytes)
+        Write-Info ("Decoded " + $destName)
+    }
+}
+
+ConvertFrom-VendorBase64 -SourceDir $VendorDir
+
 function Write-Info {
     param([string] $Message)
     Write-Host $Message

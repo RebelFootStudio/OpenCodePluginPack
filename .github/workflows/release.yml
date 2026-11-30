@@ -28,10 +28,18 @@ jobs:
             VERSION="${GITHUB_REF_NAME}"
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if ls vendor/*.tgz.b64 >/dev/null 2>&1; then
+            for f in vendor/*.tgz.b64; do
+              out="${f%.b64}"
+              if [ ! -f "$out" ]; then
+                base64 -d "$f" > "$out"
+              fi
+            done
+          fi
           zip -r OpenCodePluginPack.zip \
             install.ps1 README.md manifest.json NOTICE.md \
             docs snippets vendor \
-            -x "*.git*"
+            -x "*.git*" -x "vendor/*.tgz.b64"
           sha256sum OpenCodePluginPack.zip | tee OpenCodePluginPack.zip.sha256
 
       - name: Create GitHub release
