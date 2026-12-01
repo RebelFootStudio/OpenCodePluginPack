@@ -4,9 +4,9 @@ Download the release zip from this repository's Releases page:
 
 https://github.com/RebelFootStudio/OpenCodePluginPack/releases/latest
 
-The direct asset for v1.0.0 is:
+The direct asset for v1.0.1 is:
 
-https://github.com/RebelFootStudio/OpenCodePluginPack/releases/download/v1.0.0/OpenCodePluginPack.zip
+https://github.com/RebelFootStudio/OpenCodePluginPack/releases/download/v1.0.1/OpenCodePluginPack.zip
 
 You can also use Code > Download ZIP on the repository. That archive has `install.ps1` at the root (plus workflow files you can ignore). Vendor plugin archives are stored in the repository as `.tgz.b64` files; `install.ps1` decodes them automatically. The release zip already contains the decoded `.tgz` files.
 

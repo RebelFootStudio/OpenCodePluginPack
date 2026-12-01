@@ -66,12 +66,12 @@ function Get-OpenCodeConfigDir {
 function Assert-UserFolderPath {
     param([string] $Path)
     $full = [System.IO.Path]::GetFullPath($Path)
-    $home = [System.IO.Path]::GetFullPath($env:USERPROFILE)
+    $userHome = [System.IO.Path]::GetFullPath($env:USERPROFILE)
     $xdg = $null
     if ($env:XDG_CONFIG_HOME -and $env:XDG_CONFIG_HOME.Trim().Length -gt 0) {
         $xdg = [System.IO.Path]::GetFullPath($env:XDG_CONFIG_HOME)
     }
-    $ok = $full.StartsWith($home, [System.StringComparison]::OrdinalIgnoreCase)
+    $ok = $full.StartsWith($userHome, [System.StringComparison]::OrdinalIgnoreCase)
     if (-not $ok -and $xdg) {
         $ok = $full.StartsWith($xdg, [System.StringComparison]::OrdinalIgnoreCase)
     }
